@@ -19935,19 +19935,25 @@ int main()
 
 using namespace std;
 
-int main() {
+int main()
+{
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
 
     int tt;
-    if (cin >> tt) {
-        while (tt--) {
+    if (cin >> tt)
+    {
+        while (tt--)
+        {
             int x, y;
             cin >> x >> y;
-            
-            if (x > 10 * y) {
+
+            if (x > 10 * y)
+            {
                 cout << "YES\n";
-            } else {
+            }
+            else
+            {
                 cout << "NO\n";
             }
         }
@@ -19955,3 +19961,30 @@ int main() {
 
     return 0;
 }
+
+class Solution
+{
+public:
+    int firstElement(vector<int> &arr, int k)
+    {
+        unordered_map<int, int> freq;
+
+        // Step 1: Count total occurrences of each element
+        for (int num : arr)
+        {
+            freq[num]++;
+        }
+
+        // Step 2: Find the first element in arr with frequency exactly k
+        for (int num : arr)
+        {
+            if (freq[num] == k)
+            {
+                return num;
+            }
+        }
+
+        // No element occurs exactly k times
+        return -1;
+    }
+};
