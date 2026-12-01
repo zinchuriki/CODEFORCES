@@ -19742,10 +19742,6 @@ public:
     }
 };
 
-#include <iostream>
-
-using namespace std;
-
 int main()
 {
     ios::sync_with_stdio(false);
@@ -19894,9 +19890,6 @@ public:
     }
 };
 
-#include <bits/stdc++.h>
-using namespace std;
-
 int main()
 {
     int t;
@@ -19911,10 +19904,6 @@ int main()
     }
     return 0;
 }
-#include <iostream>
-#include <algorithm>
-
-using namespace std;
 
 int main()
 {
@@ -19929,11 +19918,6 @@ int main()
 
     return 0;
 }
-
-#pragma GCC optimize("Ofast,unroll-loops,no-stack-protector,fast-math,inline")
-#include <bits/stdc++.h>
-
-using namespace std;
 
 int main()
 {
@@ -19986,5 +19970,31 @@ public:
 
         // No element occurs exactly k times
         return -1;
+    }
+};
+
+class Solution
+{
+public:
+    int totalTime(vector<int> &arr, vector<int> &penalty)
+    {
+        int n = arr.size();
+        vector<bool> seen(n, false);
+        int time = 0;
+
+        for (int x : arr)
+        {
+            if (seen[x])
+            {
+                time += penalty[x];
+            }
+            else
+            {
+                time += 1;
+                seen[x] = true;
+            }
+        }
+
+        return time;
     }
 };
