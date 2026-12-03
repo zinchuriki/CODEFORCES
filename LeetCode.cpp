@@ -19998,3 +19998,75 @@ public:
         return time;
     }
 };
+
+/*
+class Node {
+public:
+    int data;
+    Node *next;
+
+    Node(int x) {
+        data = x;
+        next = NULL;
+    }
+};
+*/
+
+class Solution
+{
+public:
+    int cycleStart(Node *head)
+    {
+        // code here
+        Node *slow = head;
+        if (slow->next == NULL)
+            return -1;
+        Node *fast = head->next->next;
+
+        while (fast != NULL && fast->next != NULL && slow != fast)
+        {
+
+            slow = slow->next;
+            fast = fast->next->next;
+        }
+
+        if (slow == fast)
+            return slow->next->data;
+
+        return -1;
+    }
+};
+
+class Solution
+{
+public:
+    vector<int> kSmallest(vector<int> &arr, int k)
+    {
+        // Step 1: Copy and sort the array to find the k smallest elements
+        vector<int> temp = arr;
+        sort(temp.begin(), temp.end());
+
+        // Step 2: Count the frequencies of the k smallest elements
+        unordered_map<int, int> freq;
+        for (int i = 0; i < k; i++)
+        {
+            freq[temp[i]]++;
+        }
+
+        vector<int> result;
+        result.reserve(k);
+
+        // Step 3: Pick those elements in their original order
+        for (int num : arr)
+        {
+            auto it = freq.find(num);
+            if (it != freq.end() && it->second > 0)
+            {
+                result.push_back(num);
+                it->second--;
+            }
+        }
+
+        return result;
+    }
+};
