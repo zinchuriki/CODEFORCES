@@ -20070,3 +20070,44 @@ public:
         return result;
     }
 };
+
+class Solution
+{
+public:
+    int distinctIds(vector<int> &arr, int m)
+    {
+        unordered_map<int, int> freq;
+
+        // Step 1: Count the frequency of each ID
+        for (int id : arr)
+        {
+            freq[id]++;
+        }
+
+        // Step 2: Store all frequencies and sort them in ascending order
+        vector<int> counts;
+        for (const auto &pair : freq)
+        {
+            counts.push_back(pair.second);
+        }
+        sort(counts.begin(), counts.end());
+
+        int distinct = counts.size();
+
+        // Step 3: Greedily eliminate IDs with the lowest frequencies
+        for (int count : counts)
+        {
+            if (m >= count)
+            {
+                m -= count;
+                distinct--;
+            }
+            else
+            {
+                break;
+            }
+        }
+
+        return distinct;
+    }
+};
