@@ -20143,13 +20143,16 @@ public:
 
 using namespace std;
 
-int main() {
+int main()
+{
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
 
     int tt;
-    if (cin >> tt) {
-        while (tt--) {
+    if (cin >> tt)
+    {
+        while (tt--)
+        {
             int k, x;
             cin >> k >> x;
             cout << k - x << "\n";
@@ -20158,3 +20161,22 @@ int main() {
 
     return 0;
 }
+
+class Solution {
+  public:
+    vector<int> countElements(vector<int> &a, vector<int> &b, vector<int> &query) {
+        // Step 1: Sort array b
+        sort(b.begin(), b.end());
+        
+        vector<int> result;
+        result.reserve(query.size());
+        
+        // Step 2: Use upper_bound to count elements <= a[x] for each query
+        for (int x : query) {
+            int count = upper_bound(b.begin(), b.end(), a[x]) - b.begin();
+            result.push_back(count);
+        }
+        
+        return result;
+    }
+};
