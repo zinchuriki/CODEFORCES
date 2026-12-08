@@ -20180,3 +20180,21 @@ class Solution {
         return result;
     }
 };
+
+class Solution {
+  public:
+    bool areElementsContiguous(vector<int>& arr) {
+        unordered_set<int> uniqueElements;
+        int minVal = arr[0];
+        int maxVal = arr[0];
+        
+        for (int num : arr) {
+            uniqueElements.insert(num);
+            minVal = min(minVal, num);
+            maxVal = max(maxVal, num);
+        }
+        
+        // Contiguous integers from minVal to maxVal must have (maxVal - minVal + 1) unique values
+        return (maxVal - minVal + 1) == uniqueElements.size();
+    }
+};
