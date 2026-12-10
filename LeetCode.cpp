@@ -20162,64 +20162,98 @@ int main()
     return 0;
 }
 
-class Solution {
-  public:
-    vector<int> countElements(vector<int> &a, vector<int> &b, vector<int> &query) {
+class Solution
+{
+public:
+    vector<int> countElements(vector<int> &a, vector<int> &b, vector<int> &query)
+    {
         // Step 1: Sort array b
         sort(b.begin(), b.end());
-        
+
         vector<int> result;
         result.reserve(query.size());
-        
+
         // Step 2: Use upper_bound to count elements <= a[x] for each query
-        for (int x : query) {
+        for (int x : query)
+        {
             int count = upper_bound(b.begin(), b.end(), a[x]) - b.begin();
             result.push_back(count);
         }
-        
+
         return result;
     }
 };
 
-class Solution {
-  public:
-    bool areElementsContiguous(vector<int>& arr) {
+class Solution
+{
+public:
+    bool areElementsContiguous(vector<int> &arr)
+    {
         unordered_set<int> uniqueElements;
         int minVal = arr[0];
         int maxVal = arr[0];
-        
-        for (int num : arr) {
+
+        for (int num : arr)
+        {
             uniqueElements.insert(num);
             minVal = min(minVal, num);
             maxVal = max(maxVal, num);
         }
-        
+
         // Contiguous integers from minVal to maxVal must have (maxVal - minVal + 1) unique values
         return (maxVal - minVal + 1) == uniqueElements.size();
     }
 };
-
 
 #pragma GCC optimize("Ofast,unroll-loops,no-stack-protector,fast-math,inline")
 #include <bits/stdc++.h>
 
 using namespace std;
 
-int main() {
+int main()
+{
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
 
     int n;
-    if (cin >> n) {
+    if (cin >> n)
+    {
         vector<int> a(n);
-        for (int i = 0; i < n; i++) {
+        for (int i = 0; i < n; i++)
+        {
             cin >> a[i];
         }
 
         sort(a.begin(), a.end());
 
-        for (int i = 0; i < n; i++) {
+        for (int i = 0; i < n; i++)
+        {
             cout << a[i] << "\n";
+        }
+    }
+
+    return 0;
+}
+
+#include <iostream>
+
+using namespace std;
+
+int main()
+{
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    int g, r, t;
+    if (cin >> g >> r >> t)
+    {
+        if (t % (g + r) < g)
+        {
+            cout << "GREEN\n";
+        }
+        else
+        {
+            cout << "RED\n";
         }
     }
 
