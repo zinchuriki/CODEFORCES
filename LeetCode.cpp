@@ -20260,19 +20260,21 @@ int main()
     return 0;
 }
 
-
 #pragma GCC optimize("Ofast,unroll-loops,no-stack-protector,fast-math,inline")
 #include <bits/stdc++.h>
 
 using namespace std;
 
-int main() {
+int main()
+{
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
 
     int tt;
-    if (cin >> tt) {
-        while (tt--) {
+    if (cin >> tt)
+    {
+        while (tt--)
+        {
             int a, b;
             cin >> a >> b;
             cout << a % b << "\n";
@@ -20287,18 +20289,46 @@ int main() {
 
 using namespace std;
 
-int main() {
+int main()
+{
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
 
     int tt;
-    if (cin >> tt) {
-        while (tt--) {
+    if (cin >> tt)
+    {
+        while (tt--)
+        {
             string s;
             cin >> s;
             int first = s.front() - '0';
             int last = s.back() - '0';
             cout << first + last << "\n";
+        }
+    }
+
+    return 0;
+}
+
+
+int main()
+{
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    int tt;
+    if (cin >> tt)
+    {
+        while (tt--)
+        {
+            string s;
+            cin >> s;
+            int sum = 0;
+            for (char c : s)
+            {
+                sum += c - '0';
+            }
+            cout << sum << "\n";
         }
     }
 
