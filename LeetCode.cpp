@@ -20334,3 +20334,28 @@ int main()
 
     return 0;
 }
+
+
+class Solution {
+  public:
+    bool isLuckyOrNot(int n) {
+        string s = to_string(n);
+        int d = s.size();
+        unordered_set<long long> seen;
+        
+        for (int i = 0; i < d; i++) {
+            long long prod = 1;
+            for (int j = i; j < d; j++) {
+                prod *= (s[j] - '0');
+                
+                // If this digit product was already seen, it's not Lucky
+                if (seen.count(prod)) {
+                    return false;
+                }
+                seen.insert(prod);
+            }
+        }
+        
+        return true;
+    }
+};
