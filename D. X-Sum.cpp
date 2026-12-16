@@ -66,7 +66,4 @@ int n,m;
     }
     cout<<maxi<<'\n';
     }
-    
-    
-    return 0;
 }
