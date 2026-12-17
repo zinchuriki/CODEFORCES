@@ -29,6 +29,7 @@ public:
 
     int maxPathSum(TreeNode* root) {
          map<TreeNode*,int> hash;
+// recurse
          ans=max(ans,dfs(hash,root));
          return ans;
     }
